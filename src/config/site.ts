@@ -27,6 +27,8 @@ export type SiteConfig = {
   app: NavItem;
   /** Static routes for sitemap.xml (dynamic routes add their own entries). */
   routes: string[];
+  /** SuperMIA chat/voice widget embed (loaded in the root layout). */
+  chatWidget: { botCode: string; src: string };
 };
 
 export const site: SiteConfig = {
@@ -68,4 +70,5 @@ export const site: SiteConfig = {
   cta: { label: "Book a demo", href: "https://supermia.ai/schedule-demo/" },
   app: { label: "Log in / Sign up", href: "https://app.reviewboost.supermia.ai/" },
   routes: ["/"],
+  chatWidget: { botCode: "7TALM54", src: "https://alpha.supermia.ai/builder.js" },
 };

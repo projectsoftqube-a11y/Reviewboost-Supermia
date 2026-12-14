@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Providers } from "@/components/providers/providers";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -69,6 +70,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PauseOffscreen />
         </Providers>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        {/* SuperMIA widget embed: bot code set first, builder.js fetched at browser idle (never blocks LCP) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.botCode=${JSON.stringify(site.chatWidget.botCode)};`,
+          }}
+        />
+        <Script
+          src={site.chatWidget.src}
+          data-bot-code={site.chatWidget.botCode}
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );

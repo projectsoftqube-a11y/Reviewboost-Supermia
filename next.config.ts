@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+/** The SuperMIA chat widget's iframe origin (it serves builder.js and the embed page). */
+const widgetOrigin = "https://alpha.supermia.ai";
+
 /** Safe defaults for a marketing site. Add a Content-Security-Policy once third-party scripts are known. */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -7,7 +10,9 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    // camera + microphone for the voice widget. `self` is needed too: builder.js creates its iframe
+    // without a src, so Chrome checks the delegation against this origin. Users still get the prompt.
+    value: `camera=(self "${widgetOrigin}"), microphone=(self "${widgetOrigin}"), geolocation=(), browsing-topics=()`,
   },
 ];
 
