@@ -4,8 +4,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight, Bell, Lock, QrCode, ShieldCheck, Smartphone, Star } from "lucide-react";
 import scanPhoto from "@/assets/images/home/home-customer-scans-qr.jpg";
-import happyPhoto from "@/assets/images/home/home-cafe-counter.jpg";
-import ownerPhoto from "@/assets/images/home/home-owner-calls-back.jpg";
 import { AskScreen, Phone, QrGlyph } from "./phone-screens";
 import { play, TypeText, useLive, useLoop } from "./live";
 import { ArrowText } from "@/components/ui/arrow-text";
@@ -21,7 +19,7 @@ const TILES = [
     sr: "Step 1: a customer scans the QR code on the table with their phone camera. No app needed.",
   },
   {
-    title: "Tap one answer",
+    title: "One tap answer",
     bg: "bg-g-yellow text-ink",
     fg: "text-ink",
     num: "text-ink",
@@ -158,11 +156,11 @@ export function FlowDemo() {
                   fill
                   sizes="(max-width: 767px) 60vw, 240px"
                   quality={75}
-                  className="object-cover object-[45%_60%]"
+                  className="object-cover object-[26%_50%]"
                 />
               </div>
               <p className="absolute bottom-2 left-3 font-mono text-[0.75rem] text-muted">
-                at the counter
+                one quick scan
               </p>
             </div>
 
@@ -238,15 +236,9 @@ export function FlowDemo() {
           >
             <div className="flex min-w-0 flex-1 flex-col bg-white p-4 text-ink shadow-[0_20px_34px_-24px_rgb(27_30_35/0.7)]">
               <div className="flex items-center gap-3">
-                <span className="relative size-10 shrink-0 overflow-hidden">
-                  <Image
-                    src={happyPhoto}
-                    alt=""
-                    fill
-                    sizes="96px"
-                    quality={75}
-                    className="scale-[2.4] object-cover object-[78%_32%]"
-                  />
+                {/* initials, not a stock face: a stock photo beside a name and stars reads as a real reviewer */}
+                <span className="grid size-10 shrink-0 place-items-center bg-g-green text-[0.9375rem] font-bold text-white">
+                  SK
                 </span>
                 <div className="min-w-0">
                   <p className="text-small font-semibold">Sam K.</p>
@@ -328,15 +320,9 @@ export function FlowDemo() {
                 <TypeText text="“We waited 20 minutes for the bill.”" delay={0.8} live={live} />
               </p>
               <div className="mt-2.5 flex items-center gap-2.5">
-                <span className="relative size-8 shrink-0 overflow-hidden">
-                  <Image
-                    src={ownerPhoto}
-                    alt=""
-                    fill
-                    sizes="80px"
-                    quality={75}
-                    className="scale-[2.2] object-cover object-[45%_22%]"
-                  />
+                {/* the café's badge (as on the tile above); the owner photo appears once, in the reply section */}
+                <span className="grid size-8 shrink-0 place-items-center bg-primary text-[0.75rem] font-bold text-white">
+                  CC
                 </span>
                 <span className="text-[0.75rem] text-muted">Fix it before it’s a review</span>
                 <span
