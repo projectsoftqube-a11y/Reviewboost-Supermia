@@ -65,7 +65,7 @@ export const site: SiteConfig = {
     { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
   ],
-  cta: { label: "Book a demo", href: "mailto:hello@reviewboost.example?subject=Demo%20request" },
+  cta: { label: "Book a demo", href: "https://supermia.ai/schedule-demo/" },
   app: { label: "Log in / Sign up", href: "https://app.reviewboost.supermia.ai/" },
   routes: ["/"],
 };

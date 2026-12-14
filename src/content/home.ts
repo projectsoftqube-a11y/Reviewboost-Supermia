@@ -3,8 +3,10 @@
  * Anything marked "Example" or "Placeholder" must be confirmed before launch (see docs/to-confirm.md).
  */
 
-/** Placeholder booking link until the real booking URL exists (see docs/to-confirm.md). */
-export const demoHref = "mailto:hello@reviewboost.example?subject=Demo%20request";
+import { site } from "@/config/site";
+
+/** The SuperMIA demo booking page: every "Book a demo" button links here. */
+export const demoHref = site.cta.href;
 
 export const hero = {
   /** Used as the SoftwareApplication schema description. Matches the real QR-based product. */

@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import { QrGlyph } from "./phone-screens";
 import { play, TypeText, useLive, useLoop } from "./live";
 import { cn } from "@/lib/utils";
+import { site } from "@/config/site";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
-const demo = (plan: string) =>
-  `mailto:hello@reviewboost.example?subject=${encodeURIComponent(`${plan} plan`)}`;
 
 const PLANS = [
   {
@@ -340,7 +339,7 @@ export function PricingPlans() {
                   </ul>
                   <div className="mt-auto pt-5">
                     <Button
-                      href={demo(p.name)}
+                      href={site.app.href}
                       variant={popular ? "primary" : "outline"}
                       arrow="right"
                       className="w-full"
