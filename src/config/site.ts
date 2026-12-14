@@ -34,7 +34,12 @@ export const site: SiteConfig = {
   title: "Google Review Software for Local Businesses | ReviewBoost",
   description:
     "Get more 5-star Google reviews, catch unhappy customers early and reply to every review in your voice. Policy-safe. Book a 15-minute demo.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.reviewboost.example",
+  /* Set NEXT_PUBLIC_SITE_URL to the live domain. On Vercel the production domain is used automatically. */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://www.reviewboost.example"),
   lang: "en",
   locale: "en_US",
   contact: {

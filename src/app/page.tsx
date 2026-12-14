@@ -1,5 +1,7 @@
-import type { FAQPage, WithContext, SoftwareApplication } from "schema-dts";
+import type { FAQPage, WithContext, SoftwareApplication, WebPage } from "schema-dts";
 import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/metadata";
+import { ogAlt } from "@/lib/og";
 import { LogoLoader } from "@/components/motion/logo-loader";
 import { Entry } from "@/components/motion/entry";
 import { Hero } from "@/components/home/hero";
@@ -15,14 +17,55 @@ import { faq } from "@/content/faq";
 import { hero } from "@/content/home";
 import { site } from "@/config/site";
 
+export const metadata = pageMetadata({
+  title: site.title,
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+});
+
+const ogImage = `${site.url}/opengraph-image`;
+
+const pageSchema: WithContext<WebPage> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${site.url}/#webpage`,
+  url: site.url,
+  name: site.title,
+  description: site.description,
+  inLanguage: site.lang,
+  isPartOf: { "@id": `${site.url}/#website` },
+  about: { "@id": `${site.url}/#app` },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: ogImage,
+    width: "1200",
+    height: "630",
+    caption: ogAlt,
+  },
+};
+
+/* No offers yet: pricing is "coming soon". Add an Offer per plan once prices are public. */
 const appSchema: WithContext<SoftwareApplication> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": `${site.url}/#app`,
   name: site.name,
   applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Online review management",
   operatingSystem: "Web",
   description: hero.lead,
   url: site.url,
+  image: ogImage,
+  publisher: { "@id": `${site.url}/#organization` },
+  featureList: [
+    "Branded QR codes and print templates",
+    "Private feedback from unhappy customers",
+    "Google review sync",
+    "AI review replies",
+    "Multi-location dashboard",
+    "Review Removal Center",
+  ],
 };
 
 const faqSchema: WithContext<FAQPage> = {
@@ -50,7 +93,7 @@ export default function HomePage() {
         <Faq />
         <FinalCta />
       </Entry>
-      <JsonLd data={[appSchema, faqSchema]} />
+      <JsonLd data={[pageSchema, appSchema, faqSchema]} />
     </>
   );
 }

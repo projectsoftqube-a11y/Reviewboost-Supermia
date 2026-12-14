@@ -13,7 +13,18 @@ export function organizationSchema(): WithContext<Organization> {
     "@id": `${site.url}/#organization`,
     name: site.name,
     url: site.url,
-    logo: `${site.url}/favicon.ico`, // replace with the real logo (PNG/SVG, ≥112px) before launch
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/icon-512.png`,
+      width: "512",
+      height: "512",
+    },
+    brand: { "@type": "Brand", name: site.company.brand.label, url: site.company.brand.href },
+    parentOrganization: {
+      "@type": "Organization",
+      name: site.company.parent.label,
+      url: site.company.parent.href,
+    },
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
     ...(site.contact.email ? { email: site.contact.email } : {}),
     ...(site.socials.length ? { sameAs: site.socials.map((s) => s.href) } : {}),
@@ -27,6 +38,7 @@ export function websiteSchema(): WithContext<WebSite> {
     "@id": `${site.url}/#website`,
     name: site.name,
     url: site.url,
+    inLanguage: site.lang,
     publisher: { "@id": `${site.url}/#organization` },
   };
 }

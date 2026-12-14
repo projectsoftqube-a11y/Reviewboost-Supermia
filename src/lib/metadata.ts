@@ -11,15 +11,24 @@ type PageMeta = {
   /** Social image (1200×630). Defaults to the root opengraph image. */
   image?: string;
   noindex?: boolean;
+  /** Use the title as written, without the " | Site Name" template (the home page). */
+  absoluteTitle?: boolean;
 };
 
 /**
  * Per-page metadata with canonical, Open Graph and Twitter set consistently.
  * Usage in a page:  export const metadata = pageMetadata({ title, description, path: "/about" });
  */
-export function pageMetadata({ title, description, path, image, noindex }: PageMeta): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  noindex,
+  absoluteTitle,
+}: PageMeta): Metadata {
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
