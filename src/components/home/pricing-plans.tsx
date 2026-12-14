@@ -314,11 +314,10 @@ export function PricingPlans() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-3 flex items-baseline gap-1 text-ink">
-                    <span className="font-display text-[2.75rem] leading-none font-semibold tracking-[-0.04em]">
-                      ${p.price}
+                  <p className="mt-3 flex h-[2.75rem] items-center text-ink">
+                    <span className="font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] max-bp390:text-[1.75rem]">
+                      Coming soon
                     </span>
-                    <span className="text-[0.9375rem] text-muted">/ month</span>
                   </p>
                   <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
                     {p.features.map((f, i) => (
