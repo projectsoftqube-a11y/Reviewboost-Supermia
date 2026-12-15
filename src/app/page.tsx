@@ -15,6 +15,7 @@ import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { faq } from "@/content/faq";
 import { hero } from "@/content/home";
+import { planCurrency, planPrices, type PlanName } from "@/content/plans";
 import { site } from "@/config/site";
 
 export const metadata = pageMetadata({
@@ -45,7 +46,22 @@ const pageSchema: WithContext<WebPage> = {
   },
 };
 
-/* No offers yet: pricing is "coming soon". Add an Offer per plan once prices are public. */
+/* One Offer per plan, billed monthly; prices come from the same source as the pricing cards. */
+const offers = (Object.entries(planPrices) as [PlanName, number][]).map(([name, price]) => ({
+  "@type": "Offer" as const,
+  name: `${site.name} ${name}`,
+  price: String(price),
+  priceCurrency: planCurrency,
+  url: `${site.url}/#pricing`,
+  priceSpecification: {
+    "@type": "UnitPriceSpecification" as const,
+    price: String(price),
+    priceCurrency: planCurrency,
+    unitCode: "MON",
+    billingDuration: "P1M",
+  },
+}));
+
 const appSchema: WithContext<SoftwareApplication> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -58,6 +74,7 @@ const appSchema: WithContext<SoftwareApplication> = {
   url: site.url,
   image: ogImage,
   publisher: { "@id": `${site.url}/#organization` },
+  offers,
   featureList: [
     "Branded QR codes and print templates",
     "Private feedback from unhappy customers",

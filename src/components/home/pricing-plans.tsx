@@ -6,13 +6,14 @@ import { QrGlyph } from "./phone-screens";
 import { play, TypeText, useLive, useLoop } from "./live";
 import { cn } from "@/lib/utils";
 import { site } from "@/config/site";
+import { planPrices } from "@/content/plans";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
 const PLANS = [
   {
     name: "Starter",
-    price: 19,
+    price: planPrices.Starter,
     for: "One spot, one QR code.",
     head: "bg-g-yellow",
     features: [
@@ -24,7 +25,7 @@ const PLANS = [
   },
   {
     name: "Standard",
-    price: 39,
+    price: planPrices.Standard,
     for: "Every table, every location.",
     head: "bg-g-blue",
     popular: true,
@@ -38,7 +39,7 @@ const PLANS = [
   },
   {
     name: "Pro",
-    price: 79,
+    price: planPrices.Pro,
     for: "Replies and reporting on autopilot.",
     head: "bg-g-green",
     features: [
@@ -313,10 +314,11 @@ export function PricingPlans() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-3 flex h-[2.75rem] items-center text-ink">
-                    <span className="font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] max-bp390:text-[1.75rem]">
-                      Coming soon
+                  <p className="mt-3 flex items-baseline gap-1 text-ink">
+                    <span className="font-display text-[2.75rem] leading-none font-semibold tracking-[-0.04em]">
+                      ${p.price}
                     </span>
+                    <span className="text-[0.9375rem] text-muted">/ month</span>
                   </p>
                   <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
                     {p.features.map((f, i) => (
